@@ -1,124 +1,94 @@
-AlgoVision
+<div align="center">
 
-An Interactive DSA Learning App
+# AlgoVision
 
-AlgoVision is an interactive learning application designed to make Data Structures and Algorithms easier to understand through visualizations, step-by-step execution, and explanations.
+### Understand algorithms by watching them work.
 
-Explore algorithms, understand how they work, and learn by interacting with them.
+An interactive Data Structures & Algorithms learning app with step-by-step visualizations and explanations.
 
-Live Demo
+[**Open the live app ↗**](https://algovision-dusky.vercel.app) · [Source code](https://github.com/Deep-o525/algovision)
 
-"Open AlgoVision" (https://algovision-dusky.vercel.app)
+</div>
 
-Features
+---
 
-1. Sorting Visualizer
+## Why AlgoVision?
 
-- Visualize sorting algorithms step by step.
-- Understand how elements move and get sorted.
+Algorithms can be difficult to understand when they're presented only as code or theory. AlgoVision turns core DSA topics into visual, replayable learning experiences so learners can follow how an algorithm progresses.
 
-2. Searching Visualizer
+## Learning modules
 
-- Explore Linear Search and Binary Search.
-- Follow the search process through visual steps.
+| Module | What you can explore |
+|---|---|
+| Sorting | Step-by-step sorting behaviour |
+| Searching | Linear Search and Binary Search |
+| Pathfinding | BFS, DFS, Dijkstra and A* on a grid |
+| Data Structures | Arrays, Stacks, Queues and Linked Lists |
 
-3. Pathfinding Visualizer
+Learning support includes English and Hinglish explanations, complexity information, code examples and quizzes.
 
-- Visualize BFS, DFS, Dijkstra, and A*.
-- Understand how pathfinding algorithms explore a grid.
-
-4. Data Structures Lab
-
-- Explore Arrays, Stacks, Queues, and Linked Lists.
-- Learn their operations through interactive demonstrations.
-
-5. Learning Support
-
-- English and Hinglish explanations.
-- Step-by-step learning panels.
-- Algorithm complexity information.
-- Code examples and quizzes.
-
-Tech Stack
+## Built with
 
 - React
 - JavaScript
 - Vite
 - CSS
 
-Backend: Not required. AlgoVision V1 runs entirely on the frontend.
+**Architecture note:** AlgoVision V1 is a frontend-only application. No backend service is required.
 
-Getting Started
+## Run locally
 
-Prerequisites
+**Requirements:** Node.js and npm.
 
-- Node.js
-- npm
-
-Installation
-
-Clone the repository:
-
+```bash
 git clone https://github.com/Deep-o525/algovision.git
-
-Navigate to the project directory:
-
 cd algovision
-
-Install dependencies:
-
 npm install
-
-Start the development server:
-
 npm run dev
+```
 
-Open the local URL provided by Vite, usually:
+Vite prints the local development URL in the terminal (commonly `http://localhost:5173`).
 
-http://localhost:5173
+Create a production build:
 
-To create a production build:
-
+```bash
 npm run build
+```
 
-The production files will be generated in the "dist/" directory.
+## Project structure
 
-Project Structure
+```text
+src/
+├── algos.js          # Algorithm step generators
+├── data.js           # Learning content, examples and quizzes
+├── ui.jsx            # Shared UI and stepper logic
+├── App.jsx           # Application entry component
+├── main.jsx          # React entry point
+└── modules/
+    ├── Sorting.jsx
+    ├── Searching.jsx
+    ├── Pathfinding.jsx
+    └── DSLab.jsx
+```
 
-algovision/
-├── src/
-│   ├── algos.js
-│   ├── data.js
-│   ├── ui.jsx
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── modules/
-│       ├── Sorting.jsx
-│       ├── Searching.jsx
-│       ├── Pathfinding.jsx
-│       └── DSLab.jsx
-├── index.html
-├── package.json
-└── vite.config.js
+## Implementation notes
 
-- "algos.js" – Algorithm implementations using step generators.
-- "data.js" – Explanations, steps, complexity, code examples, and quizzes.
-- "ui.jsx" – Shared UI components, controls, and stepper logic.
-- "modules/" – Individual learning modules.
-
-Technical Notes
-
-- Dijkstra runs on a unit-cost grid, so its exploration behavior is similar to BFS. This is explained inside the application.
-- Weighted cells are not included in V1.
+- The interface replays algorithm-generated steps; it does not implement the algorithms in the UI layer.
+- Dijkstra currently runs on a unit-cost grid. Weighted cells are not included in V1, so its exploration can resemble BFS.
 - Custom sorting arrays accept whole numbers from 1 to 999.
-- The UI replays algorithm-generated steps rather than implementing the algorithms itself.
 
-Project Status
+These are deliberate V1 boundaries, not claims of features that are not implemented.
 
-Version 1.0
+## Project status
 
-AlgoVision is an ongoing learning project focused on making DSA concepts more visual, interactive, and approachable.
+**Version:** 1.0 · **Status:** Ongoing learning project
+
+Potential next improvements include weighted pathfinding, clearer algorithm comparisons, accessibility refinements and automated tests.
 
 ---
 
-Built with curiosity and a passion for learning.
+<div align="center">
+
+Built by [Deep Chauhan](https://github.com/Deep-o525) · Made to make DSA easier to see.
+
+</div>
