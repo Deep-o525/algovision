@@ -22,7 +22,16 @@ export function findPath(algo,walls,R,C,s,e){
   const h=i=>Math.abs(((i/C)|0)-((e/C)|0))+Math.abs(i%C-e%C);
   const prev={},vis=[];
   if(algo==='bfs'){const q=[s],seen=new Set([s]);while(q.length){const u=q.shift();vis.push(u);if(u===e)break;for(const v of nb(u))if(!seen.has(v)){seen.add(v);prev[v]=u;q.push(v)}}}
-  else if(algo==='dfs'){const st=[s],done=new Set();while(st.length){const u=st.pop();if(done.has(u))continue;done.add(u);vis.push(u);if(u===e)break;for(const v of nb(u).reverse())if(!done.has(v)){prev[v]=u;st.push(v)}}}
+  else if(algo==='dfs'){
+    // Mark nodes when they are pushed, so each node gets one stable parent.
+    const st=[s],seen=new Set([s]);
+    while(st.length){
+      const u=st.pop();vis.push(u);if(u===e)break;
+      for(const v of nb(u).reverse())if(!seen.has(v)){
+        seen.add(v);prev[v]=u;st.push(v);
+      }
+    }
+  }
   else{const dist={[s]:0},open=[s],done=new Set(),f=i=>dist[i]+(algo==='astar'?h(i):0);
     while(open.length){let b=0;for(let k=1;k<open.length;k++)if(f(open[k])<f(open[b]))b=k;const u=open.splice(b,1)[0];if(done.has(u))continue;done.add(u);vis.push(u);if(u===e)break;
       for(const v of nb(u)){const d=dist[u]+1;if(dist[v]===undefined||d<dist[v]){dist[v]=d;prev[v]=u;open.push(v)}}}}
