@@ -21,7 +21,11 @@ export function findPath(algo,walls,R,C,s,e){
   const nb=i=>{const r=(i/C)|0,c=i%C;return[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<R&&x>=0&&x<C&&!walls.has(y*C+x)).map(([y,x])=>y*C+x)};
   const h=i=>Math.abs(((i/C)|0)-((e/C)|0))+Math.abs(i%C-e%C);
   const prev={},vis=[];
-  if(algo==='bfs'){const q=[s],seen=new Set([s]);while(q.length){const u=q.shift();vis.push(u);if(u===e)break;for(const v of nb(u))if(!seen.has(v)){seen.add(v);prev[v]=u;q.push(v)}}}
+  if(algo==='bfs'){
+    // Use a head index instead of Array.shift() to keep queue removal O(1).
+    const q=[s],seen=new Set([s]);let head=0;
+    while(head<q.length){const u=q[head++];vis.push(u);if(u===e)break;for(const v of nb(u))if(!seen.has(v)){seen.add(v);prev[v]=u;q.push(v)}}
+  }
   else if(algo==='dfs'){
     // Mark nodes when they are pushed, so each node gets one stable parent.
     const st=[s],seen=new Set([s]);
